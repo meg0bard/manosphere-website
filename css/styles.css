@@ -120,7 +120,7 @@ header{
     position: absolute;
     display: inline-block;
     z-index: 5;
-    left: 60rem;
+    left: clamp(60rem, calc(65rem - (100vw - 48rem) * 0.2), 65rem);
     overflow: visible;
 }
 
@@ -1108,5 +1108,14 @@ gap: 1rem;
     margin: 4rem auto;
     box-sizing: border-box;
 }
+
+}
+
+@media screen and (max-width: 90rem) {
+
+    .comment-popup {
+        left: auto;
+        right: calc(100% + 0.75rem);
+    }
 
 }
