@@ -116,11 +116,12 @@ header{
 
 /****************COMMENTI****************/
 
-.comment-widget{
+.comment-widget {
     position: absolute;
     display: inline-block;
     z-index: 5;
-    left: 70rem;
+    left: 60rem;
+    overflow: visible;
 }
 
 .comment-button{
@@ -147,6 +148,10 @@ header{
     top: 0;
 }
 
+.community-column {
+    position: relative;
+    overflow: visible;
+}
 
 .comment-widget:hover .comment-popup {
     display: block;
@@ -933,28 +938,44 @@ gap: 1rem;
     font-size: clamp(0.8rem, 4vw, 1.3rem);
 }
 
-     .comment-widget {
-        position: relative;
-        z-index: 100;
-    }
-     .comment-popup {
-        display: none;
+    .comment-widget {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
 
-        position: absolute;
-        top: 50%;
-        left: auto;
-        right: calc(100% + 0.75rem);
-        transform: translateY(-50%);
+    top: auto;
+    left: auto;
+    right: auto;
 
-        width: min(22rem, calc(100vw - 5rem));
-        max-height: 70vh;
-        overflow-y: auto;
-  z-index: 1000;
-    }
+    width: 100%;
+    margin: 2rem 0;
+
+    z-index: 100;
+}
+    .comment-popup {
+    display: none;
+
+    position: absolute;
+    top: 50%;
+    right: calc(3rem + 0.75rem);
+    left: auto;
+
+    transform: translateY(-50%);
+
+    width: min(22rem, calc(100vw - 5rem));
+    max-height: 70vh;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+    z-index: 1000;
+}
 
     .comment-widget.is-open .comment-popup {
         display: block;
     }
+
+    /* COMMENT POSITIONS - MOBILE */
+
 
     /* COMMUNITY CARDS */
 
@@ -1076,5 +1097,16 @@ gap: 1rem;
     box-sizing: border-box;
 }
 
+
+.sphere-section {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 32rem;
+    min-height: 25rem;
+    margin: 4rem auto;
+    box-sizing: border-box;
+}
 
 }
