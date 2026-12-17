@@ -18,3 +18,34 @@ revealButtons.forEach(button => {
     });
 
 });
+
+
+// PILLS
+const pillItems = document.querySelectorAll(".pill-item");
+
+pillItems.forEach(pill => {
+    const link = pill.querySelector("a");
+
+    link.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const willOpen = !pill.classList.contains("is-open");
+
+        pillItems.forEach(item => {
+            item.classList.remove("is-open");
+        });
+
+        if (willOpen) {
+            pill.classList.add("is-open");
+        }
+    });
+});
+
+
+
+// CLOSE WHEN CLICKING OUTSIDE
+document.addEventListener("click", () => {
+    pillItems.forEach(item => item.classList.remove("is-open"));
+    commentWidgets.forEach(item => item.classList.remove("is-open"));
+});
