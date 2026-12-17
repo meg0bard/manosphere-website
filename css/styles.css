@@ -66,7 +66,11 @@ html {
 /****************HEADER****************/
 header{
     /*posizionamento e dimenzione*/
-    position: relative;
+      position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
     width: 96%;
     margin: 0.75rem auto;
     padding: 0.5rem 0.75rem; /*vertical horizontal*/
@@ -79,7 +83,7 @@ header{
 }
 
 .header.title, .header-about {
-    margin: 1rem;
+    margin: 0.5rem;
     padding: 0.25rem 0.75rem;
     background: rgba(190, 200, 235, 0.55);
 
@@ -93,13 +97,13 @@ header{
 
 .header.title h1 {
     color: white;
-    font-size: 2.25rem;
+    font-size: 1.5rem;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .header-about {
     color: white;
-    font-size: 2.25rem;
+    font-size: 1.5rem;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     text-decoration: none;
     transition: 0.2s ease;
@@ -551,6 +555,7 @@ header{
  
 .stacy-text{
     top: 121rem;
+    width: 30rem;
 }
 
 .chad-text{
@@ -815,4 +820,261 @@ gap: 1rem;
     border-radius: 1rem;
     box-shadow: 0 0.3rem 0.5rem rgba(0, 0, 0, 0.12);
    
+}
+
+
+.about-page {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    align-items: start;
+    gap: 2rem;
+
+    width: 90%;
+    margin: 8rem auto 0;
+}
+
+
+.about-description {
+    font-family: Helvetica, sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #171717;
+}
+
+.about-description p {
+    margin-bottom: 1rem;
+}
+
+
+.reaction-card {
+    padding: 1rem;
+
+    background: rgba(158, 169, 211, 0.447);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 1rem;
+
+    box-shadow: 0 0.3rem 0.5rem rgba(0, 0, 0, 0.12);
+}
+
+.reaction-info {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    margin-bottom: 0.7rem;
+
+    background: rgba(190, 200, 235, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 0.6rem;
+
+    font-family: Impact, sans-serif;
+    color: white;
+}
+
+.reaction-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.about-credits h2 {
+    display: inline-block;
+
+    padding: 0.4rem 1rem;
+    margin-bottom: 1rem;
+
+    background: rgba(190, 200, 235, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1rem;
+
+    box-shadow:
+        0 0.125rem 0.25rem rgba(50, 50, 90, 0.12),
+        inset 0 1px 0.25rem rgba(255, 255, 255, 0.7);
+
+    font-family: Impact, sans-serif;
+    font-size: 2rem;
+    color: white;
+}
+
+.about-credits p {
+    font-family: Helvetica, sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: #171717;
+}
+
+
+@media screen and (max-width: 48rem) {
+
+    /* GENERAL PAGE */
+
+    body {
+        overflow-x: hidden;
+        
+    }
+    
+    header {
+    width: 94%;
+    left: 3%;
+    top: 0.5rem;
+    padding: 0;
+}
+
+.header.title, .header-about {
+    margin: 0.25rem;
+    padding: 0.2rem 0.5rem;
+}
+
+.header.title h1 {
+    font-size: clamp(0.8rem, 4vw, 1.3rem);
+}
+
+.header-about {
+    font-size: clamp(0.8rem, 4vw, 1.3rem);
+}
+
+     .comment-widget {
+        position: relative;
+        z-index: 100;
+    }
+     .comment-popup {
+        display: none;
+
+        position: absolute;
+        top: 50%;
+        left: auto;
+        right: calc(100% + 0.75rem);
+        transform: translateY(-50%);
+
+        width: min(22rem, calc(100vw - 5rem));
+        max-height: 70vh;
+        overflow-y: auto;
+  z-index: 1000;
+    }
+
+    .comment-widget.is-open .comment-popup {
+        display: block;
+    }
+
+    /* COMMUNITY CARDS */
+
+.cards-comments-layout {
+    display: block;
+    width: 100%;
+}
+
+.community-column {
+    width: 100%;
+}
+
+.community-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.community-card--small,
+.community-card--large {
+    width: 100%;
+    max-width: 32rem;
+    height: auto;
+    min-height: 15rem;
+}
+.community-card--large {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 20rem;
+}
+
+.card-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    min-height: 10rem;
+    box-sizing: border-box;
+}
+
+.card-content p {
+    font-size: clamp(1rem, 4vw, 1.25rem);
+}
+
+.community-card--large .card-content p {
+    font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+}
+
+.card-image {
+    width: 7rem;
+    height: 7rem;
+}
+
+.community-card--large .card-image {
+    width: 9rem;
+    height: 9rem;
+}
+
+.shared-values {
+    top: 34rem;
+    left: 30rem;
+}
+
+/* FLOATING ELEMENTS */
+
+.floating {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+
+    width: 100%;
+    max-width: 32rem;
+    box-sizing: border-box;
+
+    margin: 3rem auto;
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+}
+
+/* POPUPS */
+
+.popup {
+    display: block;
+    width: fit-content;
+    max-width: 85%;
+    box-sizing: border-box;
+    margin: 2rem auto;
+}
+
+.popup img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* PILLS */
+
+.pills {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.pill-item {
+    width: fit-content;
+    max-width: 100%;
+}
+
+.red-pill,
+.blue-pill,
+.black-pill {
+    width: fit-content;
+    box-sizing: border-box;
+}
+
+
 }
