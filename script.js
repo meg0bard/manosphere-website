@@ -49,3 +49,38 @@ document.addEventListener("click", () => {
     pillItems.forEach(item => item.classList.remove("is-open"));
     commentWidgets.forEach(item => item.classList.remove("is-open"));
 });
+
+
+// COMMENTS - MOBILE CLICK
+
+const commentWidgets = document.querySelectorAll(".comment-widget");
+
+commentWidgets.forEach(widget => {
+
+    const button = widget.querySelector(".comment-button");
+
+    button.addEventListener("click", event => {
+
+        event.stopPropagation();
+
+        const isOpen = widget.classList.contains("is-open");
+
+        commentWidgets.forEach(other => {
+            other.classList.remove("is-open");
+        });
+
+        if (!isOpen) {
+            widget.classList.add("is-open");
+        }
+
+    });
+
+});
+
+// CLOSE WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", () => {
+    commentWidgets.forEach(widget => {
+        widget.classList.remove("is-open");
+    });
+});
